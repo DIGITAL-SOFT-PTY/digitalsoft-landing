@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* ── Brand tokens ────────────────────────────────────────── */
+:root {
+  --primary:    #0A2540;
+  --secondary:  #2F80ED;
+  --accent:     #6C5CE7;
+  --text:       #1C1C1E;
+  --background: #F2F4F7;
+  --white:      #FFFFFF;
+
+  --gradient: linear-gradient(135deg, #2F80ED 0%, #6C5CE7 100%);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+/* ── Marquee animations ──────────────────────────────────── */
+@keyframes marquee-fwd {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+@keyframes marquee-rev {
+  0%   { transform: translateX(-33.333%); }
+  100% { transform: translateX(0); }
+}
+
+/* ── Floating code particles ─────────────────────────────── */
+@keyframes float-up {
+  0%   { transform: translateY(0)   rotate(0deg);   opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 0.5; }
+  100% { transform: translateY(-180px) rotate(8deg); opacity: 0; }
+}
+.code-particle {
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: rgba(47, 128, 237, 0.16);
+  pointer-events: none;
+  animation: float-up linear infinite;
+  user-select: none;
+}
+
+/* ── Scroll reveal ───────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible        { opacity: 1; transform: translateY(0); }
+.reveal-delay-1        { transition-delay: 0.1s; }
+.reveal-delay-2        { transition-delay: 0.2s; }
+.reveal-delay-3        { transition-delay: 0.3s; }
+.reveal-delay-4        { transition-delay: 0.4s; }
+.reveal-delay-5        { transition-delay: 0.5s; }
