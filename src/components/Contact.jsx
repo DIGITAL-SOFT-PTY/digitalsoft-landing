@@ -21,7 +21,7 @@ const inputStyle = {
   border: '1px solid rgba(10,37,64,0.12)',
   color: '#1C1C1E',
 }
-const inputClass = 'w-full px-4 py-3 rounded-xl placeholder-slate-400 outline-none transition-all text-sm focus:ring-2 focus:ring-blue-400/30'
+const inputClass = 'w-full px-4 py-3 rounded-xl placeholder-slate-400 outline-none transition-all text-sm focus:ring-2 focus:ring-[#2F80ED]/30'
 
 export default function Contact() {
   const formRef = useRef()
@@ -100,7 +100,9 @@ export default function Contact() {
               <option value="web"        style={{ color: '#1C1C1E' }}>Desarrollo Web</option>
               <option value="software"   style={{ color: '#1C1C1E' }}>Software a Medida</option>
               <option value="mobile"     style={{ color: '#1C1C1E' }}>App Móvil</option>
+              <option value="databases"  style={{ color: '#1C1C1E' }}>Bases de Datos</option>
               <option value="consulting" style={{ color: '#1C1C1E' }}>Consultoría IT</option>
+              <option value="security"   style={{ color: '#1C1C1E' }}>Ciberseguridad</option>
               <option value="other"      style={{ color: '#1C1C1E' }}>Otro</option>
             </select>
             <textarea

@@ -9,16 +9,17 @@ const navLinks = [
   { label: 'Contacto',   href: '#contacto' },
 ]
 
+// TODO: Reemplazar href="#" con las URLs reales de redes sociales antes de publicar
 const socials = [
-  { Icon: Github,    href: '#' },
-  { Icon: Linkedin,  href: '#' },
-  { Icon: Twitter,   href: '#' },
-  { Icon: Instagram, href: '#' },
+  { Icon: Github,    href: '#', label: 'GitHub' },
+  { Icon: Linkedin,  href: '#', label: 'LinkedIn' },
+  { Icon: Twitter,   href: '#', label: 'Twitter / X' },
+  { Icon: Instagram, href: '#', label: 'Instagram' },
 ]
 
 export default function Footer() {
   return (
-    <footer style={{ background: '#071e35', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+    <footer style={{ background: '#0A2540', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
       <div className="max-w-7xl mx-auto px-6 py-14">
         <div className="grid md:grid-cols-3 gap-10 mb-12">
           {/* Brand */}
@@ -30,13 +31,14 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed mb-5" style={{ color: 'rgba(255,255,255,0.4)' }}>
-              Transformamos ideas en software real. Desarrollo web, apps móviles, software a medida y consultoría tecnológica de alto impacto.
+              Equipo híbrido de talento humano e IA, con base en Panamá y proyectos en toda Latinoamérica. Construimos software que importa.
             </p>
             <div className="flex items-center gap-3">
-              {socials.map(({ Icon, href }, i) => (
+              {socials.map(({ Icon, href, label }, i) => (
                 <a
                   key={i}
                   href={href}
+                  aria-label={label}
                   className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110"
                   style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)' }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#fff')}
