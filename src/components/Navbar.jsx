@@ -37,7 +37,7 @@ export default function Navbar() {
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
-              className="transition-colors text-sm font-medium"
+              className="transition-colors duration-200 text-sm font-medium"
               style={{ color: 'rgba(255,255,255,0.7)' }}
               onMouseEnter={e => (e.target.style.color = '#fff')}
               onMouseLeave={e => (e.target.style.color = 'rgba(255,255,255,0.7)')}
@@ -61,16 +61,19 @@ export default function Navbar() {
       </div>
 
       {/* Mobile menu */}
-      {open && (
+      <div
+        className="md:hidden overflow-hidden transition-all duration-300"
+        style={{ maxHeight: open ? '400px' : '0px', opacity: open ? 1 : 0 }}
+      >
         <div
-          className="md:hidden px-6 py-5 flex flex-col gap-4"
+          className="px-6 py-5 flex flex-col gap-4"
           style={{ background: 'rgba(10,37,64,0.97)', borderTop: '1px solid rgba(255,255,255,0.07)' }}
         >
           {links.map(link => (
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
-              className="text-sm font-medium py-1 transition-colors"
+              className="text-sm font-medium py-1 transition-colors duration-200"
               style={{ color: 'rgba(255,255,255,0.75)' }}
               onClick={() => setOpen(false)}
             >
@@ -86,7 +89,7 @@ export default function Navbar() {
             Hablemos
           </a>
         </div>
-      )}
+      </div>
     </nav>
   )
 }

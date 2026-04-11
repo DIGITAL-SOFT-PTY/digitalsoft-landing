@@ -8,10 +8,10 @@ const stats = [
 ]
 
 const pillars = [
-  'Metodologías ágiles (Scrum / Kanban)',
-  'Código limpio y bien documentado',
-  'Entregas iterativas y transparentes',
-  'Soporte post-lanzamiento incluido',
+  'Entregas iterativas — ves progreso cada semana',
+  'Código limpio, documentado y tuyo desde el día uno',
+  'Soporte post-lanzamiento incluido en cada proyecto',
+  'Respuesta directa — sin intermediarios ni burocracia',
 ]
 
 export default function About() {
@@ -31,10 +31,10 @@ export default function About() {
               </span>
             </h2>
             <p className="leading-relaxed mb-5" style={{ color: 'rgba(255,255,255,0.65)' }}>
-              Somos un equipo apasionado de desarrolladores, diseñadores y consultores con más de 5 años creando soluciones digitales bajo la visión de DigitalSoft, generando impacto real en los negocios de nuestros clientes.
+              Fundada en Panamá, DigitalSoft nació con una convicción: que la tecnología bien aplicada transforma negocios. Combinamos talento humano senior con agentes de IA especializados para entregar soluciones que antes tomaban el doble de tiempo.
             </p>
             <p className="leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.65)' }}>
-              Nuestro enfoque combina las últimas tecnologías con procesos probados para entregar proyectos de calidad en tiempo y forma, priorizando la experiencia de usuario y la escalabilidad.
+              Cada proyecto pasa por un proceso probado — desde la arquitectura inicial hasta el soporte post-lanzamiento — con comunicación directa, sprints visibles y entregas que cumplen lo prometido.
             </p>
 
             <ul className="space-y-3 mb-10">
@@ -60,8 +60,10 @@ export default function About() {
             {stats.map(({ icon: Icon, value, label }) => (
               <div
                 key={label}
-                className="rounded-2xl p-7 text-center"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
+                className="rounded-2xl p-7 text-center transition-all duration-300"
+                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 4px 16px rgba(0,0,0,0.2)' }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.09)'; e.currentTarget.style.border = '1px solid rgba(47,128,237,0.3)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.border = '1px solid rgba(255,255,255,0.12)' }}
               >
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center mx-auto mb-4" style={{ background: 'rgba(47,128,237,0.12)' }}>
                   <Icon className="w-5 h-5" style={{ color: '#2F80ED' }} />

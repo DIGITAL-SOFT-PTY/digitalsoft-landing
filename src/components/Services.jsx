@@ -28,12 +28,12 @@ export default function Services() {
             Nuestros Servicios
           </h2>
           <p className="text-lg max-w-xl mx-auto" style={{ color: '#64748b' }}>
-            Ofrecemos soluciones integrales para impulsar la transformación digital de tu negocio.
+            Seis especialidades, un solo equipo. Desde la primera línea de código hasta el servidor en producción.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map(({ icon: Icon, title, desc, iconBg, iconColor }) => (
             <div
               key={title}

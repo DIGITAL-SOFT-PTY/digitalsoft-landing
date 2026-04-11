@@ -5,15 +5,15 @@ const members = [
     type: 'human',
     name: 'Samuel Vásquez',
     role: 'CEO & Founder',
-    desc: 'Visionario detrás de DigitalSoft. Lidera la estrategia tecnológica y el crecimiento del equipo con más de 5 años construyendo soluciones de impacto real.',
-    gradient: 'linear-gradient(135deg, #2F80ED, #6C5CE7)',
-    glow: 'rgba(47,128,237,0.2)',
+    desc: 'Fundador y CEO de DigitalSoft. Con más de 5 años construyendo soluciones digitales en Panamá y Latinoamérica, lidera la estrategia tecnológica y el equipo híbrido humano-IA que hace posible cada proyecto.',
+    gradient: 'linear-gradient(135deg, #10b981, #2F80ED)',
+    glow: 'rgba(16,185,129,0.2)',
   },
   {
     type: 'ai',
     name: 'ARIA',
     role: 'AI Research & Innovation Agent',
-    desc: 'Especialista en investigación tecnológica y análisis de tendencias. Detecta oportunidades de innovación y propone arquitecturas de vanguardia para cada proyecto.',
+    desc: 'Mapea el panorama tecnológico antes de escribir una sola línea de código. Detecta riesgos de arquitectura, evalúa frameworks y garantiza que cada decisión técnica sea la correcta para el contexto del cliente.',
     gradient: 'linear-gradient(135deg, #6C5CE7, #a78bfa)',
     glow: 'rgba(108,92,231,0.2)',
     AiIcon: BrainCircuit,
@@ -22,7 +22,7 @@ const members = [
     type: 'ai',
     name: 'NEXUS',
     role: 'Full-Stack Development Agent',
-    desc: 'Agente experto en desarrollo frontend y backend. Genera código limpio, escalable y optimizado en múltiples lenguajes y frameworks modernos.',
+    desc: 'Implementa frontend y backend con precisión quirúrgica. Escribe código revisado, optimizado y listo para producción en React, Node, Python y más — a una velocidad que ningún equipo humano puede igualar solo.',
     gradient: 'linear-gradient(135deg, #2F80ED, #0ea5e9)',
     glow: 'rgba(47,128,237,0.2)',
     AiIcon: Cpu,
@@ -31,27 +31,27 @@ const members = [
     type: 'ai',
     name: 'LYRA',
     role: 'UX/UI Design Agent',
-    desc: 'Diseña interfaces intuitivas y visualmente atractivas centradas en la experiencia de usuario. Convierte ideas abstractas en prototipos listos para producción.',
-    gradient: 'linear-gradient(135deg, #e879f9, #6C5CE7)',
-    glow: 'rgba(232,121,249,0.18)',
+    desc: 'Transforma los requerimientos del cliente en interfaces que los usuarios aman desde el primer clic. Desde wireframes hasta componentes listos para desarrollo, con coherencia de diseño garantizada.',
+    gradient: 'linear-gradient(135deg, #6C5CE7, #a78bfa)',
+    glow: 'rgba(108,92,231,0.2)',
     AiIcon: Sparkles,
   },
   {
     type: 'ai',
     name: 'TITAN',
     role: 'DevOps & Security Agent',
-    desc: 'Gestiona infraestructura en la nube, pipelines CI/CD y auditorías de seguridad. Garantiza disponibilidad, seguridad y escalabilidad de los sistemas.',
-    gradient: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-    glow: 'rgba(245,158,11,0.18)',
+    desc: 'Construye y vigila la infraestructura que mantiene tu producto online. Pipelines CI/CD, contenedores, auto-scaling y respuesta ante incidentes — disponibilidad 99.9% como estándar, no como excepción.',
+    gradient: 'linear-gradient(135deg, #2F80ED, #1a56c4)',
+    glow: 'rgba(47,128,237,0.2)',
     AiIcon: ShieldCheck,
   },
   {
     type: 'ai',
     name: 'SAGE',
     role: 'Business Analytics Agent',
-    desc: 'Analiza métricas clave, tendencias de mercado y datos operativos para transformar números en decisiones estratégicas con alto impacto en el negocio.',
-    gradient: 'linear-gradient(135deg, #10b981, #2F80ED)',
-    glow: 'rgba(16,185,129,0.18)',
+    desc: 'Convierte los datos de tu negocio en decisiones concretas. Identifica dónde se pierde dinero, dónde hay oportunidad de crecimiento y qué métricas importan realmente para tu industria.',
+    gradient: 'linear-gradient(135deg, #2F80ED, #6C5CE7)',
+    glow: 'rgba(47,128,237,0.2)',
     AiIcon: BarChart3,
   },
 ]
@@ -61,11 +61,12 @@ function HumanAvatar({ gradient, glow }) {
     <div className="relative mx-auto mb-6" style={{ width: 96, height: 96 }}>
       <div className="absolute inset-0 rounded-full" style={{ background: glow, filter: 'blur(14px)', transform: 'scale(1.25)' }} />
       <div
-        className="relative w-24 h-24 rounded-full flex items-end justify-center overflow-hidden"
+        className="relative w-24 h-24 rounded-full flex items-center justify-center overflow-hidden"
         style={{ background: gradient, border: '2px solid rgba(255,255,255,0.2)' }}
       >
-        <div className="absolute bottom-0 w-16 h-12 rounded-t-full" style={{ background: 'rgba(0,0,0,0.3)' }} />
-        <div className="absolute top-5 w-10 h-10 rounded-full"     style={{ background: 'rgba(0,0,0,0.3)' }} />
+        <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.2)' }}>
+          <User className="text-white w-7 h-7" />
+        </div>
       </div>
     </div>
   )

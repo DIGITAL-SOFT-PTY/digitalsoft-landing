@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const row1 = [
   { name: 'React',          color: '#61dafb' },
   { name: 'TypeScript',     color: '#3178c6' },
@@ -32,23 +34,30 @@ function Pill({ name, color }) {
   return (
     <div
       className="flex items-center gap-2 px-4 py-2 rounded-full mx-2 flex-shrink-0"
-      style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.09)' }}
+      style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.13)' }}
     >
       <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: color }} />
-      <span className="text-sm font-medium whitespace-nowrap" style={{ color: 'rgba(255,255,255,0.75)' }}>{name}</span>
+      <span className="text-sm font-medium whitespace-nowrap" style={{ color: 'rgba(255,255,255,0.88)' }}>{name}</span>
     </div>
   )
 }
 
 function MarqueeRow({ items, reverse = false, speed = 40 }) {
+  const [paused, setPaused] = useState(false)
+
   return (
     <div
       className="relative overflow-hidden py-2"
       style={{ maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
       <div
         className="flex w-max"
-        style={{ animation: `${reverse ? 'marquee-rev' : 'marquee-fwd'} ${speed}s linear infinite` }}
+        style={{
+          animation: `${reverse ? 'marquee-rev' : 'marquee-fwd'} ${speed}s linear infinite`,
+          animationPlayState: paused ? 'paused' : 'running',
+        }}
       >
         {[...items, ...items, ...items].map((t, i) => (
           <Pill key={`${t.name}-${i}`} {...t} />
@@ -63,15 +72,15 @@ export default function TechTicker() {
     <section
       className="py-14 overflow-hidden"
       style={{
-        background: '#071e35',
-        borderTop: '1px solid rgba(255,255,255,0.05)',
-        borderBottom: '1px solid rgba(255,255,255,0.05)',
+        background: '#0A2540',
+        borderTop: '1px solid rgba(255,255,255,0.07)',
+        borderBottom: '1px solid rgba(255,255,255,0.07)',
       }}
     >
       <div className="text-center mb-8">
         <span
           className="text-xs font-semibold uppercase tracking-widest"
-          style={{ color: 'rgba(255,255,255,0.35)' }}
+          style={{ color: 'rgba(255,255,255,0.6)' }}
         >
           Tecnologías que dominamos
         </span>

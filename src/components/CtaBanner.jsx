@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles, CheckCircle } from 'lucide-react'
 
 export default function CtaBanner() {
   return (
@@ -30,7 +30,7 @@ export default function CtaBanner() {
               style={{ background: 'rgba(47,128,237,0.12)', border: '1px solid rgba(47,128,237,0.28)', color: '#7bb8f0' }}
             >
               <Sparkles className="w-3.5 h-3.5" />
-              Empecemos juntos
+              Tu proyecto, potenciado por IA
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight leading-tight">
@@ -65,8 +65,11 @@ export default function CtaBanner() {
               className="flex flex-wrap items-center justify-center gap-6 mt-10 pt-8"
               style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}
             >
-              {['✓ Respuesta en 24h', '✓ Primera consulta gratis', '✓ Sin compromisos'].map(item => (
-                <span key={item} className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>{item}</span>
+              {['Respuesta en menos de 24h', 'Primera consulta sin costo', 'Sin compromisos de contrato'].map(item => (
+                <span key={item} className="flex items-center gap-1.5 text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#2F80ED' }} />
+                  {item}
+                </span>
               ))}
             </div>
           </div>

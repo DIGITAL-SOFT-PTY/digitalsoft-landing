@@ -6,6 +6,7 @@ import Services from './components/Services'
 import About from './components/About'
 import Team from './components/Team'
 import Portfolio from './components/Portfolio'
+import Process from './components/Process'
 import CtaBanner from './components/CtaBanner'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -34,6 +35,7 @@ export default function App() {
       <About />
       <Team />
       <Portfolio />
+      <Process />
       <CtaBanner />
       <Contact />
       <Footer />

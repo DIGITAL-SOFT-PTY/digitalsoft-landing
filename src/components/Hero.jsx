@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, Fragment } from 'react'
 import { ArrowRight, ChevronDown, Zap } from 'lucide-react'
 
 /* ── Animated counter ─────────────────────────────────────────────────── */
@@ -32,12 +32,12 @@ function CountUp({ target, suffix = '', duration = 2200 }) {
 
 /* ── Floating code particles ──────────────────────────────────────────── */
 const PARTICLES = [
-  { code: '</>', left: '7%',  bottom: '25%', delay: '0s',    dur: '9s'   },
-  { code: 'const', left: '14%', bottom: '45%', delay: '2.5s', dur: '11s' },
-  { code: '{ }', left: '21%', bottom: '14%', delay: '5s',    dur: '8s'   },
-  { code: '=>',  left: '78%', bottom: '30%', delay: '1.2s',  dur: '10s'  },
-  { code: 'async', left: '85%', bottom: '50%', delay: '3.8s', dur: '12s' },
-  { code: '0101', left: '68%', bottom: '17%', delay: '0.5s', dur: '9.5s' },
+  { code: '</>', left: '4%',  bottom: '25%', delay: '0s',    dur: '9s'   },
+  { code: 'const', left: '9%', bottom: '45%', delay: '2.5s', dur: '11s' },
+  { code: '{ }', left: '5%',  bottom: '14%', delay: '5s',    dur: '8s'   },
+  { code: '=>',  left: '82%', bottom: '30%', delay: '1.2s',  dur: '10s'  },
+  { code: 'async', left: '88%', bottom: '50%', delay: '3.8s', dur: '12s' },
+  { code: '0101', left: '75%', bottom: '17%', delay: '0.5s', dur: '9.5s' },
   { code: 'AI',  left: '50%', bottom: '10%', delay: '4s',    dur: '13s'  },
   { code: '[]',  left: '38%', bottom: '34%', delay: '6.5s',  dur: '8.5s' },
 ]
@@ -83,7 +83,7 @@ export default function Hero() {
           style={{ background: 'rgba(47,128,237,0.1)', border: '1px solid rgba(47,128,237,0.25)', color: '#7bb8f0' }}
         >
           <Zap className="w-3.5 h-3.5" />
-          Soluciones tecnológicas para el futuro
+          Equipo híbrido: humanos + agentes de IA
         </div>
 
         {/* Headline */}
@@ -96,7 +96,7 @@ export default function Hero() {
 
         {/* Sub */}
         <p className="text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
-          Desarrollamos aplicaciones web, software a medida y brindamos consultoría tecnológica para llevar tu negocio al siguiente nivel.
+          Desarrollamos software a medida potenciado por un equipo híbrido de desarrolladores humanos e inteligencia artificial — más velocidad, mejor calidad, resultados reales.
         </p>
 
         {/* CTAs */}
@@ -127,19 +127,27 @@ export default function Hero() {
             { target: 80,  suffix: '+', label: 'Proyectos' },
             { target: 5,   suffix: '+', label: 'Años de exp.' },
             { target: 98,  suffix: '%', label: 'Satisfacción' },
-          ].map(({ target, suffix, label }) => (
-            <div key={label} className="text-center">
-              <div className="text-3xl font-bold text-white">
-                <CountUp target={target} suffix={suffix} />
+          ].map(({ target, suffix, label }, i) => (
+            <Fragment key={label}>
+              {i > 0 && (
+                <div className="hidden sm:block self-stretch" style={{ width: '1px', background: 'rgba(255,255,255,0.1)' }} />
+              )}
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">
+                  <CountUp target={target} suffix={suffix} />
+                </div>
+                <div className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.45)' }}>{label}</div>
               </div>
-              <div className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.45)' }}>{label}</div>
-            </div>
+            </Fragment>
           ))}
         </div>
       </div>
 
       {/* Scroll hint */}
-      <a href="#servicios" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce transition-colors" style={{ color: 'rgba(255,255,255,0.3)' }}>
+      <a href="#servicios" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce transition-colors" style={{ color: 'rgba(255,255,255,0.5)' }}
+        onMouseEnter={e => (e.currentTarget.style.color = '#fff')}
+        onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.5)')}
+      >
         <ChevronDown className="w-6 h-6" />
       </a>
     </section>
