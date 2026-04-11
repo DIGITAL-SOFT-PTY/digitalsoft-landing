@@ -58,12 +58,11 @@ digitalsoft-landing/
 │       ├── Logo.jsx                # Reusable brand SVG logo
 │       ├── Navbar.jsx              # Fixed nav bar with scroll detection + mobile menu
 │       ├── Hero.jsx                # Full-screen hero, CountUp stats, code particles
-│       ├── TechTicker.jsx          # Infinite marquee of 24 technologies (pause-on-hover)
+│       ├── TechTicker.jsx          # Infinite marquee of 24 technologies
 │       ├── Services.jsx            # 3×2 grid of service cards
 │       ├── About.jsx               # Value prop + 4 stat cards
 │       ├── Team.jsx                # 1 human CEO + 5 AI agent cards
-│       ├── Portfolio.jsx           # 3×2 grid of project cards with industry badges
-│       ├── Process.jsx             # 4-step "Cómo trabajamos" section
+│       ├── Portfolio.jsx           # 3×2 grid of project cards
 │       ├── CtaBanner.jsx           # Conversion banner with glassmorphism effect
 │       ├── Contact.jsx             # EmailJS contact form
 │       └── Footer.jsx              # Links, socials, copyright
@@ -98,8 +97,8 @@ Sections alternate dark/light:
 | Section | Background | Text |
 |---|---|---|
 | Navbar, Hero | `#0A2540` | white |
-| Tech Ticker, Footer | `#0A2540` | white/muted |
-| Services, Team, Process, Contact | `#F2F4F7` | `#0A2540` |
+| Tech Ticker, Footer | `#071e35` | white/muted |
+| Services, Team, Contact | `#F2F4F7` | `#0A2540` |
 | About, Portfolio, CtaBanner | `#0A2540` | white |
 
 **Always maintain this alternating dark/light pattern** when adding new sections.
@@ -158,10 +157,7 @@ Sections are composed sequentially in `App.jsx`. Navigation uses hash links that
 | `#nosotros` | About.jsx | `id="nosotros"` |
 | `#equipo` | Team.jsx | `id="equipo"` |
 | `#portafolio` | Portfolio.jsx | `id="portafolio"` |
-| `#proceso` | Process.jsx | `id="proceso"` |
 | `#contacto` | Contact.jsx | `id="contacto"` |
-
-Note: `#proceso` is not linked in the Navbar intentionally — it is a visual enhancement section, not a top-level destination.
 
 **When adding a new section**: add it to `App.jsx`, give it an `id`, and add a link in `Navbar.jsx`.
 
@@ -176,7 +172,6 @@ Most section content is defined as arrays near the top of each component file. T
 | Services | `src/components/Services.jsx` | `services` array |
 | Portfolio projects | `src/components/Portfolio.jsx` | `projects` array |
 | Team members | `src/components/Team.jsx` | `members` array |
-| Process steps | `src/components/Process.jsx` | `steps` array |
 | Tech stack marquee | `src/components/TechTicker.jsx` | `row1` / `row2` arrays |
 | Hero stats (CountUp) | `src/components/Hero.jsx` | stats array inside JSX |
 | Contact info | `src/components/Contact.jsx` | `contactInfo` array |
@@ -223,9 +218,9 @@ All animations use GPU-composited properties (`transform`, `opacity`) — do not
 
 ## Git Workflow
 
-- **Development branch**: `dev`
+- **Development branch**: `claude/add-claude-documentation-QEVMf`
 - **Main branch**: `main`
-- Push all changes to the development branch: `git push -u origin dev`
+- Push all changes to the development branch: `git push -u origin claude/add-claude-documentation-QEVMf`
 - Do not push directly to `main`
 
 ---
